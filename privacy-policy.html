@@ -7,23 +7,68 @@
 <meta name="color-scheme" content="light dark">
 <title>FrameUp Privacy Policy</title>
 <style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-body { margin: 0; padding: 1.5rem; line-height: 1.65; font-size: 1rem; }
-main { max-width: 46rem; margin: auto; }
-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 1.5rem; }
-h1 { font-size: 2rem; line-height: 1.2; }
-h2 { font-size: 1.35rem; line-height: 1.3; margin-top: 2rem; }
-a { color: light-dark(#005b46, #7de6bc); overflow-wrap: anywhere; }
-article + article { border-top: 1px solid #888; margin-top: 3rem; padding-top: 2rem; }
-article { scroll-margin-top: 1rem; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5f2, #0d1311);
+  --surface: light-dark(#ffffff, #141c19);
+  --text: light-dark(#1b2320, #e3eae6);
+  --muted: light-dark(#5a6662, #98a6a0);
+  --line: light-dark(#dce3de, #25302c);
+  --accent: light-dark(#006b4a, #40f5b0);
+  --accent-soft: light-dark(#e2f1ea, #173329);
+  --on-accent: light-dark(#ffffff, #0d1311);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 1.0625rem; }
+header { position: sticky; top: 0; z-index: 1; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.bar { max-width: 48rem; margin: auto; padding: .7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { --s: 1.6rem; display: inline-flex; align-items: baseline; font-size: var(--s); line-height: 1; color: var(--text); }
+.brand svg { width: var(--s); height: calc(var(--s) * .8125); margin-right: calc(var(--s) * -.14); }
+.brand b { font-weight: 900; font-style: italic; letter-spacing: -.025em; }
+.brand b span { color: var(--accent); }
+.brand i { position: relative; width: var(--s); height: var(--s); margin-left: calc(var(--s) * .3); border-radius: 50%; background: linear-gradient(#ff0000, #b60000); transform: translateY(.2em); }
+.brand i::after { content: ""; position: absolute; left: 17%; top: 17%; width: 37.5%; height: 17%; border-radius: 50%; background: rgb(255 255 255 / .8); transform: rotate(-35deg); }
+nav { display: flex; gap: .2rem; padding: .2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+nav a { white-space: nowrap; padding: .25rem .85rem; border-radius: 999px; color: var(--muted); font-size: .9rem; font-weight: 500; text-decoration: none; }
+nav a:hover { color: var(--text); }
+body:not(:has(#uk:target)) nav a[href="#en"], body:has(#uk:target) nav a[href="#uk"] { background: var(--accent); color: var(--on-accent); }
+main { max-width: 48rem; margin: 2.5rem auto 4rem; padding: 0 1.5rem; }
+article { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1.5rem, 6vw, 3.25rem); }
+#uk:not(:target), body:has(#uk:target) #en { display: none; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .9rem; }
+h1 + p { display: inline-block; margin: 0 0 1.5rem; padding: .15rem .75rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 500; }
+h1 + p + p { font-size: 1.15rem; line-height: 1.65; }
+h2 { position: relative; font-size: 1.3rem; line-height: 1.3; letter-spacing: -.01em; margin: 2.5rem 0 .9rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+h2::before { content: ""; position: absolute; top: -2px; left: 0; width: 2.5rem; height: 3px; border-radius: 3px; background: var(--accent); }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .bar { padding: .6rem 1rem; }
+  .brand { --s: 1.3rem; }
+  nav a { padding: .25rem .6rem; }
+  main { margin-top: 1.5rem; padding: 0 1rem; }
+  article { border: 0; border-radius: 0; background: none; padding: 0; }
+}
+@media print {
+  header { display: none; }
+  body, article { background: none; border: 0; padding: 0; }
+  #en, #uk { display: block !important; }
+  #uk { break-before: page; }
+}
 </style>
 </head>
 <body>
+<header><div class="bar"><span class="brand" role="img" aria-label="FrameUp"><svg viewBox="0 0 80 65" aria-hidden="true"><path fill="currentColor" d="M30 0H80L74 9C71 13 67 16 61 16H26C19 16 15 19 10 28L15 11C18 3 23 0 30 0Z"/><path fill="currentColor" d="M24 22.5H60.5L54 31C51 35 47 37.5 42 37.5H25.4L21.3 58.2L0 65L8.6 35.3C11 26 15.3 22.5 24 22.5Z"/></svg><b>rame<span>Up</span></b><i></i></span><nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#uk" lang="uk">Українська</a></nav></div></header>
 <main>
-<nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#uk" lang="uk">Українська</a></nav>
 <article id="en" lang="en">
 <h1>FrameUp Privacy Policy</h1>
-<p>Last updated: 16 November 2026</p>
+<p>Last updated: 9 December 2026</p>
 <p>FrameUp is a snooker scoring app for iPhone and Android developed by Mykhailo Matviichuk in Ukraine, who is responsible for handling the feedback and reports you send to FrameUp. This policy covers both apps and states where they differ. Both apps work offline and do not require an account. They have no advertising, analytics SDKs, or tracking, and do not automatically send player information, match records, or diagnostic logs to the developer.</p>
 <h2>Information on your device</h2>
 <p>FrameUp saves player names and local identifiers, match settings, scoring events, results, playing time, and preferences on your device. This information lets you score, resume, and review matches. On iPhone, Live Activities can display player names and match information on your Lock Screen according to your iOS settings. The Android app does not show match information in notifications or on the lock screen.</p>
@@ -50,8 +95,8 @@ article { scroll-margin-top: 1rem; }
 </article>
 <article id="uk" lang="uk">
 <h1>Політика конфіденційності FrameUp</h1>
-<p>Останнє оновлення: 16 листопада 2026 року</p>
-<p>FrameUp — застосунок для ведення рахунку у снукері для iPhone та Android, розроблений Михайлом Матвійчуком (Mykhailo Matviichuk) в Україні, який відповідає за обробку відгуків і звітів, які ви надсилаєте FrameUp. Ця політика стосується обох застосунків і зазначає, де вони відрізняються. Обидва застосунки працюють без інтернету й не потребують облікового запису. Вони не містять реклами, аналітичних SDK чи відстеження та не надсилає розробнику дані гравців, записи матчів або діагностичні журнали автоматично.</p>
+<p>Останнє оновлення: 9 грудня 2026 року</p>
+<p>FrameUp — застосунок для ведення рахунку у снукері для iPhone та Android, розроблений Михайлом Матвійчуком (Mykhailo Matviichuk) в Україні, який відповідає за обробку відгуків і звітів, які ви надсилаєте FrameUp. Ця політика стосується обох застосунків і зазначає, де вони відрізняються. Обидва застосунки працюють без інтернету й не потребують облікового запису. Вони не містять реклами, аналітичних SDK чи відстеження та не надсилають розробнику дані гравців, записи матчів або діагностичні журнали автоматично.</p>
 <h2>Інформація на вашому пристрої</h2>
 <p>FrameUp зберігає на вашому пристрої імена й локальні ідентифікатори гравців, налаштування матчів, події підрахунку рахунку, результати, час гри та ваші налаштування. Ці дані потрібні для ведення рахунку, продовження й перегляду матчів. На iPhone Live Activities можуть показувати імена гравців та інформацію про матч на замкненому екрані відповідно до налаштувань iOS. Застосунок для Android не показує інформацію про матч у сповіщеннях чи на замкненому екрані.</p>
 <p>Записи зберігаються, доки ви їх не видалите. Збережені матчі можна видаляти в історії. Видалення матчу не видаляє записи гравців, які можна використовувати повторно. FrameUp не має власного хмарного сховища.</p>
